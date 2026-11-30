@@ -24,6 +24,9 @@ type Props = LinksPopoverProps & {
   onRefresh: () => void;
   onLeftMenuClick: () => void;
   onRightMenuClick: () => void;
+  // Whether each side panel is showing, so its button can say so.
+  isLeftMenuOpen: boolean;
+  isRightMenuOpen: boolean;
   onWeeklyClick: () => void;
   onSettingsClick: () => void;
   isCloudSortedByName: boolean;
@@ -40,6 +43,8 @@ export const Header: React.FC<Props> = ({
   onRefresh,
   onLeftMenuClick,
   onRightMenuClick,
+  isLeftMenuOpen,
+  isRightMenuOpen,
   onWeeklyClick,
   onSettingsClick,
   isCloudSortedByName,
@@ -236,15 +241,19 @@ export const Header: React.FC<Props> = ({
           </Button>
         </Tooltip>
 
-        {/* Left Menu */}
-        <Button onClick={onLeftMenuClick} sx={{ minWidth: 0 }}>
-          <MenuOpenIcon sx={{ transform: "scaleX(-1)" }} color="info" />
-        </Button>
+        {/* The side panels: lit while the panel is showing, greyed while it
+            is hidden, so the button says which way the click goes. */}
+        <Tooltip title={isLeftMenuOpen ? "Hide the left panel" : "Show the left panel"}>
+          <Button onClick={onLeftMenuClick} sx={{ minWidth: 0 }} aria-pressed={isLeftMenuOpen} aria-label="Left panel">
+            <MenuOpenIcon sx={{ transform: "scaleX(-1)" }} color={isLeftMenuOpen ? "info" : "disabled"} />
+          </Button>
+        </Tooltip>
 
-        {/* Right Menu */}
-        <Button onClick={onRightMenuClick} sx={{ minWidth: 0 }}>
-          <MenuOpenIcon color="info" />
-        </Button>
+        <Tooltip title={isRightMenuOpen ? "Hide the right panel" : "Show the right panel"}>
+          <Button onClick={onRightMenuClick} sx={{ minWidth: 0 }} aria-pressed={isRightMenuOpen} aria-label="Right panel">
+            <MenuOpenIcon color={isRightMenuOpen ? "info" : "disabled"} />
+          </Button>
+        </Tooltip>
       </Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <AppLinks isOnCloud />

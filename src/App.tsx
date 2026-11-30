@@ -278,6 +278,9 @@ export default function App() {
             onRefresh={refreshTodoList}
             onLeftMenuClick={handleLeftMenuClick}
             onRightMenuClick={handleRightMenuClick}
+            // As the drawers are: full width hides both whatever they were set to.
+            isLeftMenuOpen={showLeftMenu && !isFullWidth}
+            isRightMenuOpen={showRightMenu && !isFullWidth}
             onWeeklyClick={() => navigate(weeklyPath)}
             onSettingsClick={() => setIsSettingsOpen(true)}
             links={links}
