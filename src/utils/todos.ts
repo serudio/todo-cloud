@@ -2,6 +2,8 @@ import type { CustomLink, Todo, TodoListItems, TodoTag } from "../types/todo";
 import dayjs from "dayjs";
 import { getDateInputValue, getLocalDateKey } from "./date";
 import { MAX_WEEKLY_TARGET } from "../constants/weekly";
+import { CLOUD_ITEM_FONT_SIZE, CLOUD_ITEM_HEIGHT } from "../constants/ui";
+import { MAX_ITEM_WEIGHT } from "./lists";
 
 export const SNOOZE_DURATION_MS = 60 * 60 * 1000;
 
@@ -387,6 +389,16 @@ function getLatestDate(firstDate: string | null, secondDate: string | null) {
   if (!secondDate) return firstDate;
 
   return firstDate > secondDate ? firstDate : secondDate;
+}
+
+// A task grows with its count, so what keeps coming back takes more of the
+// cloud. A count of 1 is the base size, the same as the not-today chips; each
+// step adds 3px of text, up to the weight cap, and the tile keeps its shape.
+export function getCloudItemSize(count: number) {
+  const weight = Math.min(MAX_ITEM_WEIGHT, Math.max(1, count));
+  const fontSize = CLOUD_ITEM_FONT_SIZE + (weight - 1) * 3;
+
+  return { fontSize, height: Math.round((fontSize * CLOUD_ITEM_HEIGHT) / CLOUD_ITEM_FONT_SIZE) };
 }
 
 // Applies one daily repeat to todos marked for end-of-day auto-add.
