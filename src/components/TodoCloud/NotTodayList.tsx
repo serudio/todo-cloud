@@ -5,10 +5,11 @@ import type { Todo } from "../../types/todo";
 import { getTodosWithNotTodayReleased, markTodoNow } from "../../utils/todos";
 import { isWeeklyTodo } from "../../utils/weekly";
 import { useHiddenPastFirstRow } from "../../hooks/firstRow";
-import { CLOUD_ITEM_FONT_SIZE, CLOUD_ITEM_HEIGHT } from "../../constants/ui";
 
-// The same height and type as the tiles on the cloud below.
-const chipSx = { height: CLOUD_ITEM_HEIGHT, fontSize: CLOUD_ITEM_FONT_SIZE, borderRadius: 999 };
+// Smaller than the tiles on the cloud below: these are set aside for today, so
+// the band stays thin and fits more of them on its one row.
+const CHIP_HEIGHT = 22;
+const chipSx = { height: CHIP_HEIGHT, fontSize: 12, borderRadius: 999, "& .MuiChip-label": { px: 1 } };
 
 type Props = {
   // Only the tasks hidden for today; the full list is needed to save them back.
@@ -50,7 +51,7 @@ export const NotTodayList: React.FC<Props> = ({ todos, allTodos, updateTodo, upd
         alignItems: "flex-start",
         gap: 0.5,
         px: 1,
-        py: 0.5,
+        py: 0.25,
         borderBottom: 1,
         borderColor: "divider",
         backgroundColor: "action.hover",
@@ -59,7 +60,7 @@ export const NotTodayList: React.FC<Props> = ({ todos, allTodos, updateTodo, upd
       <Typography
         variant="caption"
         color="text.secondary"
-        sx={{ mr: 0.5, flexShrink: 0, lineHeight: `${CLOUD_ITEM_HEIGHT}px` }}
+        sx={{ mr: 0.5, flexShrink: 0, lineHeight: `${CHIP_HEIGHT}px` }}
       >
         not today
       </Typography>
@@ -73,7 +74,7 @@ export const NotTodayList: React.FC<Props> = ({ todos, allTodos, updateTodo, upd
           flexWrap: "wrap",
           gap: 0.5,
           // One chip high, the rest cut off below, until the list is opened.
-          maxHeight: isExpanded ? "none" : CLOUD_ITEM_HEIGHT,
+          maxHeight: isExpanded ? "none" : CHIP_HEIGHT,
           overflow: "hidden",
         }}
       >
@@ -86,7 +87,7 @@ export const NotTodayList: React.FC<Props> = ({ todos, allTodos, updateTodo, upd
             // The week's own are marked here too: set aside for today is a
             // different thing for something the week still wants three more of.
             color={isWeeklyTodo(todo) ? "warning" : "default"}
-            icon={isWeeklyTodo(todo) ? <EventRepeatIcon sx={{ fontSize: 16 }} /> : undefined}
+            icon={isWeeklyTodo(todo) ? <EventRepeatIcon sx={{ fontSize: 14 }} /> : undefined}
             label={todo.text}
             sx={chipSx}
           />
