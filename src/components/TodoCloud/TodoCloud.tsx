@@ -35,7 +35,7 @@ const HEADLINE_TOP = 288;
 // image with the picture's proportions: laid over it with the same fit, the
 // two scale together and can never drift into each other.
 const getFocusLayer = (color: string) => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PICTURE_WIDTH} ${PICTURE_HEIGHT}"><text x="${PICTURE_WIDTH / 2}" y="${HEADLINE_TOP - 28}" text-anchor="middle" font-family="Impact, Anton, Oswald, 'Arial Narrow', sans-serif" font-weight="900" font-size="300" letter-spacing="12" fill="${color}" fill-opacity="0.18">FOCUS</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PICTURE_WIDTH} ${PICTURE_HEIGHT}"><text x="${PICTURE_WIDTH / 2}" y="${HEADLINE_TOP - 28}" text-anchor="middle" font-family="Impact, Anton, Oswald, 'Arial Narrow', sans-serif" font-weight="900" font-size="300" letter-spacing="12" fill="${color}" fill-opacity="0.5">FOCUS</text></svg>`;
 
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 };
