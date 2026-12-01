@@ -51,7 +51,7 @@ export const TodoItem: React.FC<Props> = ({
   // rounded shape. A button on the box's corner sits outside the curve, so
   // reaching for it left the tile and it vanished: it goes on the flat top
   // edge instead, just before the curve starts.
-  const { height, fontSize } = getCloudItemSize(todo.count);
+  const { height, fontSize, maxWidth } = getCloudItemSize(todo.count);
   const editButtonRight = height / 2 - 11;
 
   useEffect(() => {
@@ -125,11 +125,14 @@ export const TodoItem: React.FC<Props> = ({
         justifyContent: "center",
         gap: "0.5em",
         position: "relative",
-        maxWidth: 300,
+        maxWidth,
         minWidth: 120,
         boxSizing: "border-box",
-        height,
+        // At least the size for its count, and taller when the name wraps,
+        // so the text always stays inside the tile.
+        minHeight: height,
         px: `${height * 0.4375}px`,
+        py: `${fontSize * 0.3}px`,
         // Frosted glass over the background picture: the headline behind
         // blurs away under a tile, so the name on it reads first.
         color: cloud.ink,
@@ -187,7 +190,10 @@ export const TodoItem: React.FC<Props> = ({
           <EditIcon sx={{ fontSize: 12 }} />
         </IconButton>
       )}
-      <Box sx={{ display: !isEdit ? "block" : "none", textAlign: "center", lineHeight: 1 }} onClick={handleClick}>
+      <Box
+        sx={{ display: !isEdit ? "block" : "none", textAlign: "center", lineHeight: 1.15, overflowWrap: "anywhere" }}
+        onClick={handleClick}
+      >
         {text}
       </Box>
       {isEdit && (

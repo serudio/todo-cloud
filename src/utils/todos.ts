@@ -398,7 +398,14 @@ export function getCloudItemSize(count: number) {
   const weight = Math.min(MAX_ITEM_WEIGHT, Math.max(1, count));
   const fontSize = CLOUD_ITEM_FONT_SIZE + (weight - 1) * 3;
 
-  return { fontSize, height: Math.round((fontSize * CLOUD_ITEM_HEIGHT) / CLOUD_ITEM_FONT_SIZE) };
+  return {
+    fontSize,
+    // The least it is: a long name wraps and the tile grows to hold it.
+    height: Math.round((fontSize * CLOUD_ITEM_HEIGHT) / CLOUD_ITEM_FONT_SIZE),
+    // Wider with the text, so a big name keeps a few words to a line
+    // instead of one.
+    maxWidth: 300 + (fontSize - CLOUD_ITEM_FONT_SIZE) * 8,
+  };
 }
 
 // Applies one daily repeat to todos marked for end-of-day auto-add.
