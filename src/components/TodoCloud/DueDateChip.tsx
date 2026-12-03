@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import { CLOUD_ACCENT } from "../../constants/ui";
 
 // Due today: a small tag on the tile's edge in the cloud's accent, pulsing
@@ -6,7 +7,7 @@ import { CLOUD_ACCENT } from "../../constants/ui";
 export const DueDateChip: React.FC = () => {
   return (
     <Box
-      sx={{
+      sx={(theme) => ({
         position: "absolute",
         top: -9,
         left: 14,
@@ -17,14 +18,14 @@ export const DueDateChip: React.FC = () => {
         letterSpacing: "0.14em",
         lineHeight: "16px",
         textTransform: "uppercase",
-        color: "#0e0e0e",
+        color: "warning.contrastText",
         bgcolor: CLOUD_ACCENT,
         "@keyframes due-pulse": {
-          "0%": { boxShadow: "0 0 0 0 rgba(255, 98, 51, 0.6)" },
-          "100%": { boxShadow: "0 0 0 6px rgba(255, 98, 51, 0)" },
+          "0%": { boxShadow: `0 0 0 0 ${alpha(theme.palette.warning.main, 0.6)}` },
+          "100%": { boxShadow: `0 0 0 6px ${alpha(theme.palette.warning.main, 0)}` },
         },
         animation: "due-pulse 1.6s ease-out infinite",
-      }}
+      })}
     >
       today
     </Box>

@@ -268,6 +268,9 @@ export const TodoCloud: React.FC<Props> = ({
           backgroundRepeat: "no-repeat",
           backgroundPosition: "center",
           opacity: 0.7,
+          // The picture is greys and one orange: turned round the colour
+          // wheel, its orange becomes the app's violet and the greys stay put.
+          filter: "hue-rotate(245deg) saturate(1.1)",
         },
       }}
     >

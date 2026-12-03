@@ -31,6 +31,11 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
         palette: {
           mode: resolvedMode,
           primary: { main: resolvedMode === "light" ? "#252525" : "#f5f5f5" },
+          // The app's one accent — counted today, an active toggle, a search
+          // that is filtering, the cloud's hover and due-today marks — in a
+          // cool violet rather than MUI's orange: deeper on the light page so
+          // it holds its contrast, lighter on the dark one so it glows.
+          warning: { main: resolvedMode === "light" ? "#7c3aed" : "#a78bfa" },
         },
       }),
     [resolvedMode],

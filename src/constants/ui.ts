@@ -30,9 +30,10 @@ export const FULL_WIDTH_STORAGE_KEY = "todo-cloud:full-width";
 export const SIDE_PANEL_WIDTH = 250;
 
 // The cloud's own look, over its background picture: frosted tiles, plain
-// type, and the picture's orange as the one accent. Light and dark each have
+// type, and the app's accent as the one colour. Light and dark each have
 // their own version, so the cloud follows the theme with the rest of the app.
-export const CLOUD_ACCENT = "#ff6233";
+// A palette path, so it is the theme's accent in either mode (sx only).
+export const CLOUD_ACCENT = "warning.main";
 
 // One size for every item on the cloud and in the not-today strip, whatever
 // its count: a task no longer grows each time it is added again.
