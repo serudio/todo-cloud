@@ -176,7 +176,7 @@ export const WeeklyActivityCard: React.FC<Props> = ({
 
       {/* How often, as the whole range rather than a box to type in: a target
           is set once and is always a single digit. The progress is in the
-          numbers themselves: those already done are bold, those still to do
+          numbers themselves: those already done are bold and coloured, those still to do
           up to the target are grey, and the ones past it are fainter. */}
       <Box data-part="targets" sx={{ width: 196 }}>
         <Box role="radiogroup" aria-label="Times a week" sx={{ display: "flex" }}>
@@ -190,7 +190,7 @@ export const WeeklyActivityCard: React.FC<Props> = ({
             return (
               <Tooltip
                 key={chipTarget}
-                // The count lives here, on hover: the bold numbers already
+                // The count lives here, on hover: the coloured numbers already
                 // show how far along it is.
                 title={isTarget ? `${targetLabel} · ${isDone ? "done for the week" : `${left} to go`}` : targetLabel}
                 placement="top"
@@ -206,8 +206,10 @@ export const WeeklyActivityCard: React.FC<Props> = ({
                     height: isCompact ? 20 : 24,
                     fontSize: isCompact ? 12 : 13,
                     borderRadius: "50%",
-                    // Done ones bold, still owed grey, past the target faint.
-                    color: isCounted ? "text.primary" : isOwed ? "text.secondary" : "text.disabled",
+                    // Done ones bold in the row's colour, still owed grey, past
+                    // the target faint.
+                    color: (theme) =>
+                      isCounted ? getSoftColor(theme, doneColor, 85) : isOwed ? "text.secondary" : "text.disabled",
                     fontWeight: isCounted ? 700 : 400,
                     "&:hover": { color: "text.primary" },
                     // The target as a filled circle, the one thing the row says
