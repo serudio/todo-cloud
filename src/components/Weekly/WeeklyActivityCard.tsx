@@ -176,8 +176,8 @@ export const WeeklyActivityCard: React.FC<Props> = ({
 
       {/* How often, as the whole range rather than a box to type in: a target
           is set once and is always a single digit. The progress is in the
-          numbers themselves: those already done are coloured in, those still
-          to do up to the target are grey, and the ones past it are fainter. */}
+          numbers themselves: those already done are bold, those still to do
+          up to the target are grey, and the ones past it are fainter. */}
       <Box data-part="targets" sx={{ width: 196 }}>
         <Box role="radiogroup" aria-label="Times a week" sx={{ display: "flex" }}>
           {WEEKLY_TARGETS.map((chipTarget) => {
@@ -190,7 +190,7 @@ export const WeeklyActivityCard: React.FC<Props> = ({
             return (
               <Tooltip
                 key={chipTarget}
-                // The count lives here, on hover: the coloured numbers already
+                // The count lives here, on hover: the bold numbers already
                 // show how far along it is.
                 title={isTarget ? `${targetLabel} · ${isDone ? "done for the week" : `${left} to go`}` : targetLabel}
                 placement="top"
@@ -206,18 +206,18 @@ export const WeeklyActivityCard: React.FC<Props> = ({
                     height: isCompact ? 20 : 24,
                     fontSize: isCompact ? 12 : 13,
                     borderRadius: "50%",
-                    color: (theme) =>
-                      isCounted ? getSoftColor(theme, doneColor, 80) : isOwed ? "text.secondary" : "text.disabled",
-                    fontWeight: isCounted || isTarget ? 700 : 400,
-                    "&:hover": { color: isCounted ? undefined : "text.primary" },
-                    // The target is a thin ring rather than a filled circle,
-                    // so it marks the end of the line without shouting.
+                    // Done ones bold, still owed grey, past the target faint.
+                    color: isCounted ? "text.primary" : isOwed ? "text.secondary" : "text.disabled",
+                    fontWeight: isCounted ? 700 : 400,
+                    "&:hover": { color: "text.primary" },
+                    // The target as a filled circle, the one thing the row says
+                    // loudly.
                     ...(isTarget && {
-                      background: (theme) => {
-                        const ring = getSoftColor(theme, doneColor);
-
-                        return `radial-gradient(circle closest-side, transparent ${radius - 1.5}px, ${ring} ${radius - 1}px, ${ring} ${radius}px, transparent ${radius + 0.5}px)`;
-                      },
+                      color: `${doneColor}.contrastText`,
+                      fontWeight: 700,
+                      "&:hover": { color: `${doneColor}.contrastText` },
+                      background: (theme) =>
+                        `radial-gradient(circle closest-side, ${getSoftColor(theme, doneColor, 85)} ${radius}px, transparent ${radius + 0.5}px)`,
                     }),
                   }}
                 >
