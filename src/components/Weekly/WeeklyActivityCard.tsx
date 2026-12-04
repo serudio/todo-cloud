@@ -4,6 +4,7 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import type { Todo } from "../../types/todo";
+import { getSoftColor } from "./colors";
 import { getDoneThisWeek, getWeeklyTarget, isWeeklyDoneToday, WEEKLY_TARGETS } from "../../utils/weekly";
 
 type Props = {
@@ -111,7 +112,10 @@ export const WeeklyActivityCard: React.FC<Props> = ({
         >
           {todo.text || "untitled"}
         </Typography>
-        <Typography variant="caption" color="success.main" sx={{ fontWeight: 700, whiteSpace: "nowrap" }}>
+        <Typography
+          variant="caption"
+          sx={{ color: (theme) => getSoftColor(theme, "success"), fontWeight: 700, whiteSpace: "nowrap" }}
+        >
           ✓ {done}/{target}
         </Typography>
         <Tooltip title="Take the last one back">
@@ -141,7 +145,7 @@ export const WeeklyActivityCard: React.FC<Props> = ({
         py: isCompact ? "2px" : 0.5,
         // Counted today, but the week still wants more: marked at the edge.
         borderLeft: 3,
-        borderLeftColor: isMarked ? "warning.main" : "transparent",
+        borderLeftColor: (theme) => (isMarked ? getSoftColor(theme, "warning", 50) : "transparent"),
         // A narrow column (a phone, or the right-hand one) gets two lines: the
         // name with the count buttons, then the targets with the rest, set by
         // order rather than by a second layout.
@@ -171,23 +175,23 @@ export const WeeklyActivityCard: React.FC<Props> = ({
       />
 
       {/* How often, as the whole range rather than a box to type in: a target
-          is set once and is always a single digit. The numbers and the
-          progress under them share one fixed width, so each segment of the
-          line sits under its own number. */}
-      <Box data-part="targets" sx={{ width: 196, display: "flex", flexDirection: "column", gap: isCompact ? "2px" : "3px" }}>
-        {/* Plain numbers, with only the chosen one drawn as a filled circle,
-            so the target is the one thing the row says loudly. */}
+          is set once and is always a single digit. The progress is in the
+          numbers themselves: those already done are coloured in, those still
+          to do up to the target are grey, and the ones past it are fainter. */}
+      <Box data-part="targets" sx={{ width: 196 }}>
         <Box role="radiogroup" aria-label="Times a week" sx={{ display: "flex" }}>
           {WEEKLY_TARGETS.map((chipTarget) => {
             const isTarget = chipTarget === target;
+            const isCounted = chipTarget <= Math.min(done, target);
+            const isOwed = chipTarget <= target;
             const targetLabel = `${chipTarget} ${chipTarget === 1 ? "time" : "times"} a week`;
             const radius = isCompact ? 9 : 11;
 
             return (
               <Tooltip
                 key={chipTarget}
-                // The count lives here, on hover: the line under the numbers
-                // already shows how far along it is.
+                // The count lives here, on hover: the coloured numbers already
+                // show how far along it is.
                 title={isTarget ? `${targetLabel} · ${isDone ? "done for the week" : `${left} to go`}` : targetLabel}
                 placement="top"
                 disableInteractive
@@ -201,15 +205,19 @@ export const WeeklyActivityCard: React.FC<Props> = ({
                     flex: 1,
                     height: isCompact ? 20 : 24,
                     fontSize: isCompact ? 12 : 13,
-                    color: "text.disabled",
                     borderRadius: "50%",
-                    "&:hover": { color: "text.primary" },
+                    color: (theme) =>
+                      isCounted ? getSoftColor(theme, doneColor, 80) : isOwed ? "text.secondary" : "text.disabled",
+                    fontWeight: isCounted || isTarget ? 700 : 400,
+                    "&:hover": { color: isCounted ? undefined : "text.primary" },
+                    // The target is a thin ring rather than a filled circle,
+                    // so it marks the end of the line without shouting.
                     ...(isTarget && {
-                      color: `${doneColor}.contrastText`,
-                      fontWeight: 700,
-                      "&:hover": { color: `${doneColor}.contrastText` },
-                      background: (theme) =>
-                        `radial-gradient(circle closest-side, ${theme.palette[doneColor].main} ${radius}px, transparent ${radius + 0.5}px)`,
+                      background: (theme) => {
+                        const ring = getSoftColor(theme, doneColor);
+
+                        return `radial-gradient(circle closest-side, transparent ${radius - 1.5}px, ${ring} ${radius - 1}px, ${ring} ${radius}px, transparent ${radius + 0.5}px)`;
+                      },
                     }),
                   }}
                 >
@@ -218,27 +226,6 @@ export const WeeklyActivityCard: React.FC<Props> = ({
               </Tooltip>
             );
           })}
-        </Box>
-
-        {/* The progress, right under the numbers it counts against: a segment
-            under each one up to the target, filled as they are done, and
-            nothing under the numbers past it. */}
-        <Box aria-hidden sx={{ height: 3, display: "flex", gap: "2px", px: "2px" }}>
-          {WEEKLY_TARGETS.map((chipTarget) => (
-            <Box
-              key={chipTarget}
-              sx={{
-                flex: 1,
-                borderRadius: 999,
-                bgcolor:
-                  chipTarget <= Math.min(done, target)
-                    ? `${doneColor}.main`
-                    : chipTarget <= target
-                      ? "divider"
-                      : "transparent",
-              }}
-            />
-          ))}
         </Box>
       </Box>
 
@@ -264,9 +251,13 @@ export const WeeklyActivityCard: React.FC<Props> = ({
           <IconButton
             size="small"
             onClick={onCountOne}
-            color={doneColor}
             aria-label={`Count one for ${name}`}
-            sx={{ border: 1, borderColor: "divider", p: isCompact ? "2px" : undefined }}
+            sx={{
+              border: 1,
+              borderColor: "divider",
+              p: isCompact ? "2px" : undefined,
+              color: (theme) => getSoftColor(theme, doneColor),
+            }}
           >
             <AddIcon fontSize="small" />
           </IconButton>

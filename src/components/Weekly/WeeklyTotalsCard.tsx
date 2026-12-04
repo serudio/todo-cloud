@@ -3,6 +3,7 @@ import { alpha } from "@mui/material/styles";
 import dayjs from "dayjs";
 import type { Todo } from "../../types/todo";
 import { getWeekDays, getWeekTotals } from "../../utils/weekly";
+import { getSoftColor } from "./colors";
 
 type Props = {
   todos: Todo[];
@@ -53,10 +54,10 @@ export const WeeklyTotalsCard: React.FC<Props> = ({ todos, daysLeft }) => {
                 borderRight: index === weekDays.length - 1 ? 0 : 1,
                 borderColor: "divider",
                 // A light wash, so a column of it does not shout.
-                bgcolor: (theme) => (day.done > 0 ? alpha(theme.palette[color].main, 0.14) : "transparent"),
+                bgcolor: (theme) => (day.done > 0 ? alpha(theme.palette[color].main, 0.08) : "transparent"),
                 // Today is where the week actually is, so it is marked whether or
                 // not anything has happened on it yet.
-                boxShadow: (theme) => (day.isToday ? `inset 0 -2px 0 ${theme.palette[color].main}` : "none"),
+                boxShadow: (theme) => (day.isToday ? `inset 0 -2px 0 ${getSoftColor(theme, color)}` : "none"),
               }}
             />
           ))}
@@ -70,8 +71,12 @@ export const WeeklyTotalsCard: React.FC<Props> = ({ todos, daysLeft }) => {
               >
                 <Typography
                   variant="caption"
-                  color={day.isToday ? `${color}.main` : day.done > 0 ? "text.primary" : "text.disabled"}
-                  sx={{ fontWeight: day.isToday ? 700 : undefined, lineHeight: 1.4 }}
+                  color={day.isToday ? undefined : day.done > 0 ? "text.primary" : "text.disabled"}
+                  sx={{
+                    fontWeight: day.isToday ? 700 : undefined,
+                    lineHeight: 1.4,
+                    ...(day.isToday && { color: (theme) => getSoftColor(theme, color) }),
+                  }}
                 >
                   {DAY_INITIALS[index]}
                 </Typography>
@@ -85,7 +90,13 @@ export const WeeklyTotalsCard: React.FC<Props> = ({ todos, daysLeft }) => {
           color={color}
           aria-label="This week"
           value={Math.min(100, (totals.done / Math.max(totals.target, 1)) * 100)}
-          sx={{ position: "relative", height: 4, borderRadius: 999 }}
+          sx={{
+            position: "relative",
+            height: 4,
+            borderRadius: 999,
+            bgcolor: (theme) => alpha(theme.palette[color].main, 0.12),
+            "& .MuiLinearProgress-bar": { bgcolor: (theme) => getSoftColor(theme, color) },
+          }}
         />
       </Box>
 

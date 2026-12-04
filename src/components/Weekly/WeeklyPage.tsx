@@ -22,7 +22,9 @@ import {
   sortWeeklyByRemaining,
   undoWeeklyDone,
 } from "../../utils/weekly";
+import type { Theme } from "@mui/material/styles";
 import { AppLinks } from "../Layout/AppLinks";
+import { getSoftColor } from "./colors";
 import { ConfirmDialog } from "../Shared/ConfirmDialog";
 import { WeeklyActivityCard } from "./WeeklyActivityCard";
 import { WeeklyTotalsCard } from "./WeeklyTotalsCard";
@@ -34,11 +36,11 @@ const GROUP_TITLES: Record<WeeklyGroup, string> = {
   doneForWeek: "done this week",
 };
 
-const GROUP_COLORS: Record<WeeklyGroup, string> = {
+const GROUP_COLORS: Record<WeeklyGroup, string | ((theme: Theme) => string)> = {
   owed: "text.primary",
-  doneToday: "warning.main",
+  doneToday: (theme) => getSoftColor(theme, "warning"),
   notToday: "text.disabled",
-  doneForWeek: "success.main",
+  doneForWeek: (theme) => getSoftColor(theme, "success"),
 };
 
 // Dealt with for now — counted today, put off for today, or finished for the
