@@ -1,9 +1,9 @@
 import { Box, Card, LinearProgress, Tooltip, Typography } from "@mui/material";
-import { alpha } from "@mui/material/styles";
+import { alpha, type Theme } from "@mui/material/styles";
 import dayjs from "dayjs";
 import type { Todo } from "../../types/todo";
 import { getWeekDays, getWeekTotals } from "../../utils/weekly";
-import { getSoftColor } from "./colors";
+import { getSoftColor, getWeekProgressColor } from "./colors";
 
 type Props = {
   todos: Todo[];
@@ -25,8 +25,12 @@ const DAY_INITIALS = ["M", "T", "W", "T", "F", "S", "S"];
 export const WeeklyTotalsCard: React.FC<Props> = ({ todos, daysLeft }) => {
   const totals = getWeekTotals(todos);
   const weekDays = getWeekDays(todos);
-  // A cool blue while the week is under way, green once it is done.
-  const color = totals.isDone ? "success" : "info";
+  // Yellow while the week is under way, against the violet of the habits
+  // below; green once it is done.
+  const getColor = (theme: Theme) =>
+    totals.isDone ? getSoftColor(theme, "success") : getWeekProgressColor(theme);
+  const getBase = (theme: Theme) =>
+    totals.isDone ? theme.palette.success.main : getWeekProgressColor(theme);
 
   return (
     // The week on the left and what it adds up to on the right, side by side
@@ -54,10 +58,10 @@ export const WeeklyTotalsCard: React.FC<Props> = ({ todos, daysLeft }) => {
                 borderRight: index === weekDays.length - 1 ? 0 : 1,
                 borderColor: "divider",
                 // A light wash, so a column of it does not shout.
-                bgcolor: (theme) => (day.done > 0 ? alpha(theme.palette[color].main, 0.08) : "transparent"),
+                bgcolor: (theme) => (day.done > 0 ? alpha(getBase(theme), 0.08) : "transparent"),
                 // Today is where the week actually is, so it is marked whether or
                 // not anything has happened on it yet.
-                boxShadow: (theme) => (day.isToday ? `inset 0 -2px 0 ${getSoftColor(theme, color)}` : "none"),
+                boxShadow: (theme) => (day.isToday ? `inset 0 -2px 0 ${getColor(theme)}` : "none"),
               }}
             />
           ))}
@@ -75,7 +79,7 @@ export const WeeklyTotalsCard: React.FC<Props> = ({ todos, daysLeft }) => {
                   sx={{
                     fontWeight: day.isToday ? 700 : undefined,
                     lineHeight: 1.4,
-                    ...(day.isToday && { color: (theme) => getSoftColor(theme, color) }),
+                    ...(day.isToday && { color: getColor }),
                   }}
                 >
                   {DAY_INITIALS[index]}
@@ -87,15 +91,14 @@ export const WeeklyTotalsCard: React.FC<Props> = ({ todos, daysLeft }) => {
 
         <LinearProgress
           variant="determinate"
-          color={color}
           aria-label="This week"
           value={Math.min(100, (totals.done / Math.max(totals.target, 1)) * 100)}
           sx={{
             position: "relative",
             height: 4,
             borderRadius: 999,
-            bgcolor: (theme) => alpha(theme.palette[color].main, 0.12),
-            "& .MuiLinearProgress-bar": { bgcolor: (theme) => getSoftColor(theme, color) },
+            bgcolor: (theme) => alpha(getBase(theme), 0.12),
+            "& .MuiLinearProgress-bar": { bgcolor: getColor },
           }}
         />
       </Box>
