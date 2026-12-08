@@ -189,7 +189,8 @@ export const WeeklyActivityCard: React.FC<Props> = ({
         <Box role="radiogroup" aria-label="Times a week" sx={{ display: "flex" }}>
           {WEEKLY_TARGETS.map((chipTarget) => {
             const isTarget = chipTarget === target;
-            const isCounted = chipTarget <= Math.min(done, target);
+            // Only where the week has got to: the one number, not a run of them.
+            const isCounted = chipTarget === done;
             const isOwed = chipTarget <= target;
             const targetLabel = `${chipTarget} ${chipTarget === 1 ? "time" : "times"} a week`;
             const radius = isCompact ? 9 : 11;
