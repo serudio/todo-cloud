@@ -74,8 +74,15 @@ export const WeeklyActivityCard: React.FC<Props> = ({
         >
           {todo.text || "untitled"}
         </Typography>
-        <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
-          not today
+        {/* The section already says not today; what is worth seeing here is
+            how far along the week it is. */}
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          aria-label={`${done} of ${target} done`}
+          sx={{ fontWeight: 700, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}
+        >
+          {done}/{target}
         </Typography>
         <Button size="small" onClick={onToggleNotToday} aria-label={`Bring ${name} back for today`} sx={textButtonSx}>
           today
