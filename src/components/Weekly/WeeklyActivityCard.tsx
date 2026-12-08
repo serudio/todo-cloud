@@ -63,6 +63,7 @@ export const WeeklyActivityCard: React.FC<Props> = ({
         }}
       >
         <Typography
+          variant="body2"
           sx={{
             flex: 1,
             minWidth: 0,
@@ -84,7 +85,7 @@ export const WeeklyActivityCard: React.FC<Props> = ({
         >
           {done}/{target}
         </Typography>
-        <Button size="small" onClick={onToggleNotToday} aria-label={`Bring ${name} back for today`} sx={textButtonSx}>
+        <Button size="small" onClick={onToggleNotToday} aria-label={`Bring ${name} back for today`} sx={{ ...textButtonSx, fontSize: 12 }}>
           today
         </Button>
       </Card>
