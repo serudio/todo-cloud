@@ -27,10 +27,8 @@ export const WeeklyTotalsCard: React.FC<Props> = ({ todos, daysLeft }) => {
   const weekDays = getWeekDays(todos);
   // Yellow while the week is under way, against the violet of the habits
   // below; green once it is done.
-  const getColor = (theme: Theme) =>
-    totals.isDone ? getSoftColor(theme, "success") : getWeekProgressColor(theme);
-  const getBase = (theme: Theme) =>
-    totals.isDone ? theme.palette.success.main : getWeekProgressColor(theme);
+  const getColor = (theme: Theme) => (totals.isDone ? getSoftColor(theme, "success") : getWeekProgressColor(theme));
+  const getBase = (theme: Theme) => (totals.isDone ? theme.palette.success.main : getWeekProgressColor(theme));
 
   return (
     // The week on the left and what it adds up to on the right, side by side
@@ -42,7 +40,7 @@ export const WeeklyTotalsCard: React.FC<Props> = ({ todos, daysLeft }) => {
           position: "relative",
           overflow: "hidden",
           flex: "1 1 280px",
-          px: 1.5,
+          // px: 1.5,
           py: 0.75,
           display: "flex",
           flexDirection: "column",
