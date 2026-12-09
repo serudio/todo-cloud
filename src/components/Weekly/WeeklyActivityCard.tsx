@@ -55,11 +55,11 @@ export const WeeklyActivityCard: React.FC<Props> = ({
         sx={{
           display: "flex",
           alignItems: "center",
-          gap: 1,
+          gap: 0.5,
           px: 1.5,
-          py: 0.25,
           opacity: 0.75,
           bgcolor: (theme) => alpha(theme.palette.text.primary, 0.04),
+          minHeight: 25,
         }}
       >
         <Typography
@@ -101,9 +101,8 @@ export const WeeklyActivityCard: React.FC<Props> = ({
           display: "flex",
           alignItems: "center",
           gap: 0.75,
-          pl: 1.5,
-          pr: 0.5,
-          minHeight: 28,
+          px: 1.5,
+          minHeight: 25,
           bgcolor: (theme) => alpha(theme.palette.success.main, 0.06),
         }}
       >

@@ -32,14 +32,7 @@ type Props = {
  * many of this week's times are left. A click counts one off rather than
  * finishing it, which is enough to clear it for the day.
  */
-export const WeeklyCloudItem: React.FC<Props> = ({
-  todo,
-  isSnoozed,
-  onCount,
-  onSnooze,
-  onNotToday,
-  isRow = false,
-}) => {
+export const WeeklyCloudItem: React.FC<Props> = ({ todo, isSnoozed, onCount, onSnooze, onNotToday, isRow = false }) => {
   const [hovered, setHovered] = useState(false);
   const cloud = getCloudPalette(useTheme().palette.mode);
   const done = getDoneThisWeek(todo);
