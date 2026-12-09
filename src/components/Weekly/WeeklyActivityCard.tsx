@@ -275,6 +275,9 @@ export const WeeklyActivityCard: React.FC<Props> = ({
         </Tooltip>
       </Box>
 
+      {/* Counted today: there is nothing to put off for today, and removing it
+          can wait for a day it is not in the middle of being done. */}
+      {!isMarked && (
       <Box data-part="more" sx={{ display: "flex", alignItems: "center", gap: 0.25 }}>
         <Tooltip title="Not today: fold it away until tomorrow">
           <Button
@@ -298,6 +301,7 @@ export const WeeklyActivityCard: React.FC<Props> = ({
           </IconButton>
         </Tooltip>
       </Box>
+      )}
     </Card>
   );
 };
